@@ -1,0 +1,28 @@
+name: Continuous Integration SafeMap
+
+on:
+  pull_request:
+    branches: [main] # Cambia 'main' por 'master' si tu rama principal se llama así
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js y configurar caché de Yarn
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: 'yarn'
+
+      - name: Instalar dependencias
+        run: yarn install --frozen-lockfile
+
+      - name: Ejecutar pruebas unitarias
+        run: yarn test
+
+      - name: Compilar proyecto (Build)
+        run: yarn build
