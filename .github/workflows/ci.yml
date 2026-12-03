@@ -7,11 +7,10 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-
-    # Levanta un PostgreSQL temporal solo para este job de CI
+    
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgis/postgis:16-3.4-alpine
         env:
           POSTGRES_USER: test_user
           POSTGRES_PASSWORD: test_password
