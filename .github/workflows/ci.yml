@@ -51,6 +51,7 @@ jobs:
           DB_USERNAME: test_user
           DB_PASSWORD: test_password
           DB_NAME: safemap_test
+          DB_SSL: 'false'
         run: yarn migration:run
 
       - name: Configurar Docker Buildx
